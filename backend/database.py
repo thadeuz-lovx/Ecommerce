@@ -14,7 +14,7 @@ AsyncSessionLocal = async_sessionmaker(
 class Base(AsyncAttrs, DeclarativeBase):
     pass
 
-async def get_db():
+async def get_db_async():
     async with AsyncSessionLocal() as session:
         yield session
 

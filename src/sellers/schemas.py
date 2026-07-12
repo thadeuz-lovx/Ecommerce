@@ -1,18 +1,20 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 
 class SellerBase(BaseModel):
-    nombre: str
+    nombre: str = Field(validation_alias="name")
+    email: str
     edad: int
     ganancia: float
     calificacion: float
     password: str
-    
+
 class SellerCreate(SellerBase):
     pass
 
 class SellerUpdate(BaseModel):
-    nombre: Optional[str] = None
+    name: Optional[str] = None
+    email: Optional[str] = None
     edad: Optional[int] = None
     ganancia: Optional[float] = None
     calificacion: Optional[float] = None
